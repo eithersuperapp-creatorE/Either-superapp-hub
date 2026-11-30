@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#550000" id="meta-theme">
+  <meta name="color-scheme" content="light">
+  <title>Either Superapp</title>
+  <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23550000'/%3E%3Cpath d='M14 26h32v11a13 13 0 0 1-13 13h-6A13 13 0 0 1 14 37z' fill='%23fff'/%3E%3Cpath d='M46 29h3a5.5 5.5 0 0 1 0 11h-4' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M24 20c-3-4 3-6 0-10M32 20c-3-4 3-6 0-10M40 20c-3-4 3-6 0-10' fill='none' stroke='%23F4A261' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-surface focus:text-primary focus:px-4 focus:py-2 focus:rounded-md">Lewati ke konten</a>
+
+  <!-- Splash: tampil selama aplikasi menyiapkan diri (animasi supaya menunggu tidak membosankan) -->
+  <div id="splash" role="status" aria-live="polite">
+    <div class="flex flex-col items-center gap-4 text-primary px-6 text-center">
+      <svg class="cup" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+        <g><path class="steam" d="M24 22c-3-4 3-6 0-10"/><path class="steam" d="M32 22c-3-4 3-6 0-10"/><path class="steam" d="M40 22c-3-4 3-6 0-10"/></g>
+        <g class="body">
+          <path d="M14 28h34v12a14 14 0 0 1-14 14h-6A14 14 0 0 1 14 40z" fill="currentColor"/>
+          <path d="M48 31h4a6 6 0 0 1 0 12h-5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <rect x="10" y="57" width="44" height="3" rx="1.5" fill="currentColor" opacity=".3"/>
+        </g>
+      </svg>
+      <div class="font-heading text-2xl font-semibold" id="splash-name">Either Superapp</div>
+      <div class="text-sm text-ink-2 min-h-5" id="splash-msg">Menyiapkan aplikasi…</div>
+    </div>
+  </div>
+
+  <div class="pbar" id="pbar" aria-hidden="true"></div>
+  <main id="app" tabindex="-1"></main>
+
+  <div class="loader-pill" id="loader-pill" role="status" aria-live="polite">
+    <svg class="cup" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" style="--steam:#F4A261">
+      <g><path class="steam" d="M24 22c-3-4 3-6 0-10"/><path class="steam" d="M32 22c-3-4 3-6 0-10"/><path class="steam" d="M40 22c-3-4 3-6 0-10"/></g>
+      <g class="body"><path d="M14 28h34v12a14 14 0 0 1-14 14h-6A14 14 0 0 1 14 40z" fill="#fff"/><path d="M48 31h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    </svg>
+    <span class="msg" id="loader-msg">Menyeduh data…</span>
+  </div>
+
+  <div id="toasts" class="fixed z-[80] left-0 right-0 bottom-[calc(72px+env(safe-area-inset-bottom))] px-4 flex flex-col items-center gap-2 pointer-events-none lg:bottom-auto lg:top-4 lg:right-4 lg:left-auto lg:items-end" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <div id="print-root"></div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/barcode.js" defer></script>
+  <script src="js/qr.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/pages-auth.js" defer></script>
+  <script src="js/pages-customer.js" defer></script>
+  <script src="js/pages-store.js" defer></script>
+  <script src="js/pages-admin.js" defer></script>
+  <script src="js/pages-admin-shop.js" defer></script>
+  <script src="js/pages-admin-orders.js" defer></script>
+  <script src="js/pages-pos.js" defer></script>
+  <script src="js/pages-points.js" defer></script>
+  <script src="js/pages-community.js" defer></script>
+  <script src="js/pages-articles.js" defer></script>
+  <script src="js/pages-admin-content.js" defer></script>
+  <script src="js/pages-events.js" defer></script>
+  <script src="js/pages-admin-events.js" defer></script>
+  <script src="js/pages-admin-finance.js" defer></script>
+  <script src="js/pages-owner.js" defer></script>
+  <script src="js/pages-investors.js" defer></script>
+  <script src="js/pages-admin-investors.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
